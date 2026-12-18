@@ -40,7 +40,9 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.LineBreak
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -86,9 +88,13 @@ fun HomeScreen(
         ) {
             Text(
                 text = profile.displayName,
+                // 長いプロファイル名が歯車ボタンに重ならないよう、残り幅の中で折り返す
+                modifier = Modifier.weight(1f),
                 fontSize = 24.sp,
                 fontWeight = FontWeight.Bold,
-                color = RakurakuColors.SubTextDark
+                color = RakurakuColors.SubTextDark,
+                lineHeight = 30.sp,
+                style = TextStyle(lineBreak = LineBreak.Heading)
             )
             // 管理者モードの入り口は右上の小さな歯車からのみ。目立たせない
             IconButton(
@@ -228,10 +234,12 @@ private fun ClockAndWeatherHeader() {
                 )
                 Spacer(modifier = Modifier.width(8.dp))
                 Text(
-                    text = "天気: 晴れ  18℃  降水確率 10%",
+                    // 1行に詰めると「10%」だけ次行に落ちるため、意味の切れ目で2行にする
+                    text = "天気: 晴れ  18℃\n降水確率 10%",
                     fontSize = 24.sp,
                     fontWeight = FontWeight.Bold,
-                    color = RakurakuColors.TextBlack
+                    color = RakurakuColors.TextBlack,
+                    lineHeight = 32.sp
                 )
             }
         }
@@ -260,10 +268,18 @@ private fun StatusInfoBanner(profile: ProfileConfig, usedMinutesToday: Int) {
                     ""
                 }
                 Text(
-                    text = "のこり時間: ${remaining}分 (上限 ${limit}分$bedtimeText)",
+                    text = "のこり時間: ${remaining}分",
                     fontSize = 24.sp,
                     fontWeight = FontWeight.Bold,
-                    color = RakurakuColors.TextBlack
+                    color = RakurakuColors.TextBlack,
+                    lineHeight = 32.sp
+                )
+                Text(
+                    text = "(上限 ${limit}分$bedtimeText)",
+                    fontSize = 24.sp,
+                    fontWeight = FontWeight.Bold,
+                    color = RakurakuColors.TextBlack,
+                    lineHeight = 32.sp
                 )
             }
             if (profile.locationAlwaysVisible) {
@@ -277,10 +293,11 @@ private fun StatusInfoBanner(profile: ProfileConfig, usedMinutesToday: Int) {
                     )
                     Spacer(modifier = Modifier.width(6.dp))
                     Text(
-                        text = "保護者への位置情報共有: 常時ON",
+                        text = "保護者への位置情報共有:\n常時ON",
                         fontSize = 24.sp,
                         fontWeight = FontWeight.Bold,
-                        color = RakurakuColors.DeepGreen
+                        color = RakurakuColors.DeepGreen,
+                        lineHeight = 32.sp
                     )
                 }
             }
@@ -345,7 +362,9 @@ private fun OneTouchDialGrid(
                                 fontWeight = FontWeight.Bold,
                                 color = RakurakuColors.TextBlack,
                                 textAlign = TextAlign.Center,
-                                lineHeight = 28.sp
+                                lineHeight = 28.sp,
+                                // 「太郎 (息 / 子)」のような折れ方を避ける
+                                style = TextStyle(lineBreak = LineBreak.Heading)
                             )
                         }
                     }

@@ -4,12 +4,16 @@ import android.Manifest
 import android.content.pm.PackageManager
 import android.os.Bundle
 import androidx.activity.ComponentActivity
+import androidx.activity.SystemBarStyle
+import androidx.activity.enableEdgeToEdge
 import androidx.activity.compose.BackHandler
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.compose.setContent
 import androidx.activity.result.contract.ActivityResultContracts
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.systemBarsPadding
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -55,6 +59,17 @@ class MainActivity : ComponentActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        // 白背景の画面なので、ステータスバー／ナビゲーションバーのアイコンは常に濃色にする
+        enableEdgeToEdge(
+            statusBarStyle = SystemBarStyle.light(
+                android.graphics.Color.TRANSPARENT,
+                android.graphics.Color.TRANSPARENT
+            ),
+            navigationBarStyle = SystemBarStyle.light(
+                android.graphics.Color.TRANSPARENT,
+                android.graphics.Color.TRANSPARENT
+            )
+        )
         val repository = ProfileRepository(applicationContext)
 
         setContent {
@@ -189,7 +204,13 @@ private fun RakurakuLauncherApp(
         }
     }
 
-    Box(modifier = Modifier.fillMaxSize()) {
+    // 全画面共通でステータスバー／ナビゲーションバーと重ならないようにする
+    Box(
+        modifier = Modifier
+            .fillMaxSize()
+            .background(RakurakuColors.BackgroundWhite)
+            .systemBarsPadding()
+    ) {
         if (lockReason != null && route !is AppRoute.Admin) {
             TimeLockScreen(
                 reason = lockReason!!,

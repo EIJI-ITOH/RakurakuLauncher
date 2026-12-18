@@ -3,6 +3,7 @@ package com.example.rakurakulauncher.ui.components
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -26,7 +27,9 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.LineBreak
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -104,13 +107,18 @@ fun RakurakuTileButton(
             contentColor = Color.White
         ),
         shape = RoundedCornerShape(20.dp),
+        // Button標準の横余白(24dp)が文字幅を圧迫して変な折り返しになるため詰める
+        contentPadding = PaddingValues(
+            horizontal = if (isFeatured) 16.dp else 8.dp,
+            vertical = 12.dp
+        ),
         elevation = ButtonDefaults.buttonElevation(defaultElevation = 4.dp)
     ) {
         if (isFeatured) {
             Row(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .padding(horizontal = 8.dp, vertical = 12.dp),
+                    .padding(horizontal = 4.dp, vertical = 4.dp),
                 verticalAlignment = Alignment.CenterVertically,
                 horizontalArrangement = Arrangement.Start
             ) {
@@ -120,12 +128,14 @@ fun RakurakuTileButton(
                     modifier = Modifier.size(48.dp)
                 )
                 Spacer(modifier = Modifier.width(16.dp))
-                Column {
+                Column(modifier = Modifier.weight(1f)) {
                     Text(
                         text = title,
                         fontSize = 28.sp,
                         fontWeight = FontWeight.Bold,
-                        lineHeight = 34.sp
+                        lineHeight = 34.sp,
+                        // 1文字だけ次行に落ちる折り返しを避け、行の長さをそろえる
+                        style = TextStyle(lineBreak = LineBreak.Heading)
                     )
                     if (subtitle.isNotBlank()) {
                         Spacer(modifier = Modifier.height(4.dp))
@@ -133,7 +143,8 @@ fun RakurakuTileButton(
                             text = subtitle,
                             fontSize = 24.sp,
                             color = Color.White.copy(alpha = 0.92f),
-                            lineHeight = 30.sp
+                            lineHeight = 30.sp,
+                            style = TextStyle(lineBreak = LineBreak.Heading)
                         )
                     }
                 }
@@ -142,7 +153,7 @@ fun RakurakuTileButton(
             Column(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .padding(vertical = 12.dp, horizontal = 4.dp),
+                    .padding(vertical = 4.dp, horizontal = 2.dp),
                 horizontalAlignment = Alignment.CenterHorizontally,
                 verticalArrangement = Arrangement.Center
             ) {
@@ -157,7 +168,8 @@ fun RakurakuTileButton(
                     fontSize = 24.sp,
                     fontWeight = FontWeight.Bold,
                     textAlign = TextAlign.Center,
-                    lineHeight = 30.sp
+                    lineHeight = 30.sp,
+                    style = TextStyle(lineBreak = LineBreak.Heading)
                 )
             }
         }
