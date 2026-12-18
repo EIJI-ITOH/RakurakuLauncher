@@ -1,0 +1,134 @@
+{
+  "profileId": "elderly",
+  "displayName": "① 高齢者モード",
+  "description": "大きく・少なく・分かりやすいらくらくホン風ホーム",
+  "showClockAndWeather": true,
+  "showOneTouchDial": true,
+  "maxOneTouchContacts": 9,
+  "kioskLocked": false,
+  "locationAlwaysVisible": false,
+  "allowedCategories": [
+    "phone",
+    "camera",
+    "photo",
+    "line",
+    "sos"
+  ],
+  "allowedPackages": [],
+  "timeLimit": {
+    "enabled": false,
+    "dailyLimitMinutes": 0,
+    "bedtimeLockHour": -1,
+    "testPeriodShortened": false
+  },
+  "featuredTileIds": [],
+  "oneTouchContacts": [
+    {
+      "id": "ot_1",
+      "name": "花子 (娘)",
+      "phoneNumber": "090-1111-2222",
+      "relation": "娘",
+      "photoColorHex": "#0D47A1"
+    },
+    {
+      "id": "ot_2",
+      "name": "太郎 (息子)",
+      "phoneNumber": "090-3333-4444",
+      "relation": "息子",
+      "photoColorHex": "#1B5E20"
+    },
+    {
+      "id": "ot_3",
+      "name": "山田医院",
+      "phoneNumber": "03-1234-5678",
+      "relation": "かかりつけ医",
+      "photoColorHex": "#006064"
+    }
+  ],
+  "tiles": [
+    {
+      "id": "phone",
+      "title": "電話",
+      "subtitle": "番号を押してかける",
+      "icon": "phone",
+      "launchType": "PHONE_DIAL",
+      "targetScreen": "call_screen",
+      "packageName": "",
+      "actionOnMissing": "",
+      "buttonColor": "GREEN",
+      "spanFullWidth": false,
+      "requiresParentApproval": false,
+      "appCategory": "phone"
+    },
+    {
+      "id": "onetouch_list",
+      "title": "ワンタッチダイヤル",
+      "subtitle": "登録した相手へ",
+      "icon": "contacts",
+      "launchType": "INTERNAL_DUMMY",
+      "targetScreen": "contacts_screen",
+      "packageName": "",
+      "actionOnMissing": "",
+      "buttonColor": "BLUE",
+      "spanFullWidth": false,
+      "requiresParentApproval": false,
+      "appCategory": "phone"
+    },
+    {
+      "id": "camera",
+      "title": "カメラ",
+      "subtitle": "写真をとる",
+      "icon": "camera",
+      "launchType": "INTERNAL_DUMMY",
+      "targetScreen": "camera_screen",
+      "packageName": "",
+      "actionOnMissing": "",
+      "buttonColor": "BLUE",
+      "spanFullWidth": false,
+      "requiresParentApproval": false,
+      "appCategory": "camera"
+    },
+    {
+      "id": "photo",
+      "title": "写真",
+      "subtitle": "とった写真を見る",
+      "icon": "photo",
+      "launchType": "INTERNAL_DUMMY",
+      "targetScreen": "generic_dummy",
+      "packageName": "",
+      "actionOnMissing": "",
+      "buttonColor": "GREEN",
+      "spanFullWidth": false,
+      "requiresParentApproval": false,
+      "appCategory": "photo"
+    },
+    {
+      "id": "line",
+      "title": "LINE",
+      "subtitle": "家族とやりとり",
+      "icon": "chat",
+      "launchType": "INTERNAL_DUMMY",
+      "targetScreen": "generic_dummy",
+      "packageName": "jp.naver.line.android",
+      "actionOnMissing": "",
+      "buttonColor": "GREEN",
+      "spanFullWidth": false,
+      "requiresParentApproval": false,
+      "appCategory": "line"
+    },
+    {
+      "id": "sos",
+      "title": "困ったときはここ",
+      "subtitle": "緊急連絡・案内",
+      "icon": "sos",
+      "launchType": "EMERGENCY_SOS",
+      "targetScreen": "sos_screen",
+      "packageName": "",
+      "actionOnMissing": "",
+      "buttonColor": "RED",
+      "spanFullWidth": true,
+      "requiresParentApproval": false,
+      "appCategory": "sos"
+    }
+  ]
+}

@@ -1,0 +1,98 @@
+{
+  "profileId": "store",
+  "displayName": "④ 店頭・展示用",
+  "description": "来客用とじこめモード（設定操作不可・案内専用）",
+  "showClockAndWeather": false,
+  "showOneTouchDial": false,
+  "maxOneTouchContacts": 0,
+  "kioskLocked": true,
+  "locationAlwaysVisible": false,
+  "allowedCategories": [
+    "store_menu",
+    "sos"
+  ],
+  "allowedPackages": [],
+  "timeLimit": {
+    "enabled": false,
+    "dailyLimitMinutes": 0,
+    "bedtimeLockHour": -1,
+    "testPeriodShortened": false
+  },
+  "featuredTileIds": [
+    "menu_catalog",
+    "order"
+  ],
+  "oneTouchContacts": [],
+  "tiles": [
+    {
+      "id": "menu_catalog",
+      "title": "メニュー / 商品紹介",
+      "subtitle": "おすすめ商品を見る",
+      "icon": "menu",
+      "launchType": "INTERNAL_DUMMY",
+      "targetScreen": "generic_dummy",
+      "packageName": "",
+      "actionOnMissing": "",
+      "buttonColor": "BLUE",
+      "spanFullWidth": true,
+      "requiresParentApproval": false,
+      "appCategory": "store_menu"
+    },
+    {
+      "id": "order",
+      "title": "注文",
+      "subtitle": "商品を選んで注文する",
+      "icon": "order",
+      "launchType": "INTERNAL_DUMMY",
+      "targetScreen": "generic_dummy",
+      "packageName": "",
+      "actionOnMissing": "",
+      "buttonColor": "GREEN",
+      "spanFullWidth": true,
+      "requiresParentApproval": false,
+      "appCategory": "store_menu"
+    },
+    {
+      "id": "store_info",
+      "title": "店舗情報",
+      "subtitle": "営業時間・アクセス",
+      "icon": "info",
+      "launchType": "INTERNAL_DUMMY",
+      "targetScreen": "generic_dummy",
+      "packageName": "",
+      "actionOnMissing": "",
+      "buttonColor": "BLUE",
+      "spanFullWidth": false,
+      "requiresParentApproval": false,
+      "appCategory": "store_menu"
+    },
+    {
+      "id": "wifi_guide",
+      "title": "Wi-Fi案内",
+      "subtitle": "店内フリーWi-Fi接続",
+      "icon": "wifi",
+      "launchType": "INTERNAL_DUMMY",
+      "targetScreen": "generic_dummy",
+      "packageName": "",
+      "actionOnMissing": "",
+      "buttonColor": "GREEN",
+      "spanFullWidth": false,
+      "requiresParentApproval": false,
+      "appCategory": "store_menu"
+    },
+    {
+      "id": "call_staff",
+      "title": "呼び出しボタン",
+      "subtitle": "スタッフをお呼びします",
+      "icon": "bell",
+      "launchType": "EMERGENCY_SOS",
+      "targetScreen": "sos_screen",
+      "packageName": "",
+      "actionOnMissing": "",
+      "buttonColor": "RED",
+      "spanFullWidth": true,
+      "requiresParentApproval": false,
+      "appCategory": "sos"
+    }
+  ]
+}

@@ -1,0 +1,143 @@
+{
+  "profileId": "company_rentalcar",
+  "displayName": "②-1 会社・マンスリーレンタカー",
+  "description": "貸出・返却の現場で迷わない業務特化ホーム",
+  "showClockAndWeather": false,
+  "showOneTouchDial": false,
+  "maxOneTouchContacts": 0,
+  "kioskLocked": false,
+  "locationAlwaysVisible": false,
+  "allowedCategories": [
+    "phone",
+    "business",
+    "camera",
+    "map",
+    "sos"
+  ],
+  "allowedPackages": [],
+  "timeLimit": {
+    "enabled": false,
+    "dailyLimitMinutes": 0,
+    "bedtimeLockHour": -1,
+    "testPeriodShortened": false
+  },
+  "featuredTileIds": [
+    "today_reservation",
+    "vehicle_check"
+  ],
+  "oneTouchContacts": [],
+  "tiles": [
+    {
+      "id": "today_reservation",
+      "title": "今日の予約",
+      "subtitle": "本日の貸出・返却一覧",
+      "icon": "calendar",
+      "launchType": "INTERNAL_DUMMY",
+      "targetScreen": "generic_dummy",
+      "packageName": "",
+      "actionOnMissing": "",
+      "buttonColor": "BLUE",
+      "spanFullWidth": true,
+      "requiresParentApproval": false,
+      "appCategory": "business"
+    },
+    {
+      "id": "vehicle_check",
+      "title": "車両チェック",
+      "subtitle": "傷・燃料・走行距離の記録",
+      "icon": "car",
+      "launchType": "INTERNAL_DUMMY",
+      "targetScreen": "generic_dummy",
+      "packageName": "",
+      "actionOnMissing": "",
+      "buttonColor": "GREEN",
+      "spanFullWidth": true,
+      "requiresParentApproval": false,
+      "appCategory": "business"
+    },
+    {
+      "id": "phone",
+      "title": "電話",
+      "subtitle": "お客様・店舗連絡",
+      "icon": "phone",
+      "launchType": "PHONE_DIAL",
+      "targetScreen": "call_screen",
+      "packageName": "",
+      "actionOnMissing": "",
+      "buttonColor": "GREEN",
+      "spanFullWidth": false,
+      "requiresParentApproval": false,
+      "appCategory": "phone"
+    },
+    {
+      "id": "reservation_check",
+      "title": "予約確認",
+      "subtitle": "全日程の予約検索",
+      "icon": "list",
+      "launchType": "INTERNAL_DUMMY",
+      "targetScreen": "generic_dummy",
+      "packageName": "",
+      "actionOnMissing": "",
+      "buttonColor": "BLUE",
+      "spanFullWidth": false,
+      "requiresParentApproval": false,
+      "appCategory": "business"
+    },
+    {
+      "id": "camera",
+      "title": "カメラ",
+      "subtitle": "車両状態の撮影",
+      "icon": "camera",
+      "launchType": "INTERNAL_DUMMY",
+      "targetScreen": "camera_screen",
+      "packageName": "",
+      "actionOnMissing": "",
+      "buttonColor": "BLUE",
+      "spanFullWidth": false,
+      "requiresParentApproval": false,
+      "appCategory": "camera"
+    },
+    {
+      "id": "map",
+      "title": "地図",
+      "subtitle": "配車先・周辺案内",
+      "icon": "map",
+      "launchType": "INTERNAL_DUMMY",
+      "targetScreen": "generic_dummy",
+      "packageName": "",
+      "actionOnMissing": "",
+      "buttonColor": "GREEN",
+      "spanFullWidth": false,
+      "requiresParentApproval": false,
+      "appCategory": "map"
+    },
+    {
+      "id": "manual",
+      "title": "マニュアル",
+      "subtitle": "貸出・事故対応手順",
+      "icon": "manual",
+      "launchType": "INTERNAL_DUMMY",
+      "targetScreen": "generic_dummy",
+      "packageName": "",
+      "actionOnMissing": "",
+      "buttonColor": "BLUE",
+      "spanFullWidth": false,
+      "requiresParentApproval": false,
+      "appCategory": "business"
+    },
+    {
+      "id": "emergency",
+      "title": "緊急連絡",
+      "subtitle": "ロードサービス・本部",
+      "icon": "sos",
+      "launchType": "EMERGENCY_SOS",
+      "targetScreen": "sos_screen",
+      "packageName": "",
+      "actionOnMissing": "",
+      "buttonColor": "RED",
+      "spanFullWidth": false,
+      "requiresParentApproval": false,
+      "appCategory": "sos"
+    }
+  ]
+}

@@ -1,0 +1,82 @@
+{
+  "profileId": "school",
+  "displayName": "⑥ 学校・塾用",
+  "description": "授業・学習専用タブレット（ゲーム・SNS・ブラウザ禁止）",
+  "showClockAndWeather": false,
+  "showOneTouchDial": false,
+  "maxOneTouchContacts": 0,
+  "kioskLocked": false,
+  "locationAlwaysVisible": false,
+  "allowedCategories": [
+    "study"
+  ],
+  "allowedPackages": [],
+  "timeLimit": {
+    "enabled": false,
+    "dailyLimitMinutes": 0,
+    "bedtimeLockHour": -1,
+    "testPeriodShortened": false
+  },
+  "featuredTileIds": [
+    "class_app"
+  ],
+  "oneTouchContacts": [],
+  "tiles": [
+    {
+      "id": "class_app",
+      "title": "授業アプリ",
+      "subtitle": "本日の授業教材",
+      "icon": "study",
+      "launchType": "INTERNAL_DUMMY",
+      "targetScreen": "generic_dummy",
+      "packageName": "",
+      "actionOnMissing": "",
+      "buttonColor": "BLUE",
+      "spanFullWidth": true,
+      "requiresParentApproval": false,
+      "appCategory": "study"
+    },
+    {
+      "id": "dictionary",
+      "title": "辞書",
+      "subtitle": "国語・英和辞典",
+      "icon": "dictionary",
+      "launchType": "INTERNAL_DUMMY",
+      "targetScreen": "generic_dummy",
+      "packageName": "",
+      "actionOnMissing": "",
+      "buttonColor": "GREEN",
+      "spanFullWidth": false,
+      "requiresParentApproval": false,
+      "appCategory": "study"
+    },
+    {
+      "id": "test",
+      "title": "テスト",
+      "subtitle": "確認テスト・提出",
+      "icon": "test",
+      "launchType": "INTERNAL_DUMMY",
+      "targetScreen": "generic_dummy",
+      "packageName": "",
+      "actionOnMissing": "",
+      "buttonColor": "BLUE",
+      "spanFullWidth": false,
+      "requiresParentApproval": false,
+      "appCategory": "study"
+    },
+    {
+      "id": "contact_book",
+      "title": "連絡帳",
+      "subtitle": "先生・保護者への連絡",
+      "icon": "manual",
+      "launchType": "INTERNAL_DUMMY",
+      "targetScreen": "generic_dummy",
+      "packageName": "",
+      "actionOnMissing": "",
+      "buttonColor": "GREEN",
+      "spanFullWidth": true,
+      "requiresParentApproval": false,
+      "appCategory": "study"
+    }
+  ]
+}
