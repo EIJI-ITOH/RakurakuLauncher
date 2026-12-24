@@ -1,0 +1,40 @@
+# Gradle / Build outputs
+.gradle/
+build/
+app/build/
+.kotlin/
+.cxx/
+.externalNativeBuild/
+captures/
+
+# Local configuration (contains machine/user-specific paths)
+local.properties
+
+# Signing keys & credentials
+*.jks
+*.keystore
+keystore.properties
+
+# Compiled / packaged artifacts
+*.apk
+*.aab
+*.ap_
+*.dex
+*.class
+*.log
+
+# Android Studio / IntelliJ IDEA local files
+*.iml
+.idea/caches/
+.idea/libraries/
+.idea/modules.xml
+.idea/workspace.xml
+.idea/shelf/
+.idea/navEditor.xml
+.idea/assetWizardSettings.xml
+.idea/deploymentTargetSelector.xml
+
+# OS files
+.DS_Store
+Thumbs.db
+desktop.ini
